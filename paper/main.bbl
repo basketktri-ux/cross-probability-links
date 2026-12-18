@@ -1,0 +1,194 @@
+\begin{thebibliography}{32}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Adlam and Rovelli(2023)]{AR}
+Emily Adlam and Carlo Rovelli.
+\newblock {Information is Physical: Cross-Perspective Links in Relational Quantum Mechanics}.
+\newblock \emph{Philos. Phys.}, 1:\penalty0 1, 2023.
+\newblock \doi{10.31389/pop.8}.
+
+\bibitem[{Yusuf Kaan {\"O}{\u g}{\"u}t}(2026{\natexlab{a}})]{companion}
+{Yusuf Kaan {\"O}{\u g}{\"u}t}.
+\newblock {Fixed path readout at multiple interference phases: Exact phase counts and three-phase rigidity}.
+\newblock \href{https://github.com/basketktri-ux/fixed-path-readout-rigidity/tree/v1.0.0}{Companion preprint, version 1}, 2026{\natexlab{a}}.
+
+\bibitem[Woodward(2004)]{woodward}
+James Woodward.
+\newblock \emph{{Making Things Happen: A Theory of Causal Explanation}}.
+\newblock Oxford University Press, 2004.
+\newblock \doi{10.1093/0195155270.001.0001}.
+
+\bibitem[H{\'a}jek(2007)]{hajek}
+Alan H{\'a}jek.
+\newblock {The reference class problem is your problem too}.
+\newblock \emph{Synthese}, 156:\penalty0 563--585, 2007.
+\newblock \doi{10.1007/s11229-006-9138-5}.
+
+\bibitem[Choi et~al.(2006)Choi, Kribs, and {\.{Z}}yczkowski]{ckz}
+Man-Duen Choi, David~W. Kribs, and Karol {\.{Z}}yczkowski.
+\newblock {Higher-rank numerical ranges and compression problems}.
+\newblock \emph{Linear Algebra Appl.}, 418:\penalty0 828--839, 2006.
+\newblock \doi{10.1016/j.laa.2006.03.019}.
+
+\bibitem[Kribs and Plosker(2014)]{kribs}
+David~W. Kribs and Sarah Plosker.
+\newblock {Private quantum codes: introduction and connection with higher rank numerical ranges}.
+\newblock \emph{Linear Multilinear Algebra}, 62:\penalty0 639--647, 2014.
+\newblock \doi{10.1080/03081087.2013.801963}.
+
+\bibitem[Popper(1959)]{popper}
+Karl~R. Popper.
+\newblock {The propensity interpretation of probability}.
+\newblock \emph{Br. J. Philos. Sci.}, 10:\penalty0 25--42, 1959.
+\newblock \doi{10.1093/bjps/X.37.25}.
+
+\bibitem[Greenland et~al.(1999)Greenland, Pearl, and Robins]{greenland}
+Sander Greenland, Judea Pearl, and James~M. Robins.
+\newblock {Confounding and collapsibility in causal inference}.
+\newblock \emph{Stat. Sci.}, 14:\penalty0 29--46, 1999.
+\newblock \doi{10.1214/ss/1009211805}.
+
+\bibitem[Tabia and Appleby(2013)]{tabia}
+Gelo Noel~M. Tabia and D.~M. Appleby.
+\newblock {Exploring the geometry of qutrit state space using symmetric informationally complete probabilities}.
+\newblock \emph{Phys. Rev. A}, 88:\penalty0 012131, 2013.
+\newblock \doi{10.1103/PhysRevA.88.012131}.
+
+\bibitem[Hoeffding(1963)]{hoeff}
+Wassily Hoeffding.
+\newblock {Probability Inequalities for Sums of Bounded Random Variables}.
+\newblock \emph{J. Am. Stat. Assoc.}, 58:\penalty0 13--30, 1963.
+\newblock \doi{10.1080/01621459.1963.10500830}.
+
+\bibitem[Derr and Williamson(2023)]{derr}
+Rabanus Derr and Robert~C. Williamson.
+\newblock {Systems of Precision: Coherent Probabilities on Pre-Dynkin Systems and Coherent Previsions on Linear Subspaces}.
+\newblock \emph{Entropy}, 25:\penalty0 1283, 2023.
+\newblock \doi{10.3390/e25091283}.
+
+\bibitem[Benavoli et~al.(2016)Benavoli, Facchini, and Zaffalon]{ben}
+Alessio Benavoli, Alessandro Facchini, and Marco Zaffalon.
+\newblock {Quantum mechanics: The Bayesian theory generalized to the space of Hermitian matrices}.
+\newblock \emph{Phys. Rev. A}, 94:\penalty0 042106, 2016.
+\newblock \doi{10.1103/PhysRevA.94.042106}.
+
+\bibitem[{De Vos} et~al.(2026){De Vos}, {de Cooman}, Erreygers, and {De Bock}]{devos}
+Keano {De Vos}, Gert {de Cooman}, Alexander Erreygers, and Jasper {De Bock}.
+\newblock {A Decision-Theoretic Approach to Dealing with Uncertainty in Quantum Mechanics}.
+\newblock \emph{Found. Phys.}, 56:\penalty0 35, 2026.
+\newblock \doi{10.1007/s10701-026-00936-8}.
+
+\bibitem[Fenton-Glynn(2019)]{fenton}
+Luke Fenton-Glynn.
+\newblock {Imprecise Chance and the Best System Analysis}.
+\newblock \emph{Philosophers' Imprint}, 19\penalty0 (23):\penalty0 1--44, 2019.
+\newblock URL \url{https://hdl.handle.net/2027/spo.3521354.0019.023}.
+
+\bibitem[Ramana and Goldman(1995)]{psd}
+Motakuri Ramana and A.~J. Goldman.
+\newblock {Some geometric results in semidefinite programming}.
+\newblock \emph{J. Glob. Optim.}, 7:\penalty0 33--50, 1995.
+\newblock \doi{10.1007/BF01100204}.
+
+\bibitem[Heinosaari et~al.(2013)Heinosaari, Mazzarella, and Wolf]{heino}
+Teiko Heinosaari, Luca Mazzarella, and Michael~M. Wolf.
+\newblock {Quantum Tomography under Prior Information}.
+\newblock \emph{Commun. Math. Phys.}, 318:\penalty0 355--374, 2013.
+\newblock \doi{10.1007/s00220-013-1671-8}.
+
+\bibitem[Busch(2003)]{busch}
+P.~Busch.
+\newblock {Quantum States and Generalized Observables: A Simple Proof of Gleason's Theorem}.
+\newblock \emph{Phys. Rev. Lett.}, 91:\penalty0 120403, 2003.
+\newblock \doi{10.1103/PhysRevLett.91.120403}.
+
+\bibitem[Lewis(1980)]{lewis}
+David Lewis.
+\newblock {A Subjectivist's Guide to Objective Chance}.
+\newblock In William~L. Harper, Robert Stalnaker, and Glenn Pearce, editors, \emph{IFS}, pages 267--297. Springer, Dordrecht, 1980.
+\newblock \doi{10.1007/978-94-009-9117-0_14}.
+
+\bibitem[Caves et~al.(2002)Caves, Fuchs, and Schack]{caves}
+Carlton~M. Caves, Christopher~A. Fuchs, and R{\"{u}}diger Schack.
+\newblock {Conditions for compatibility of quantum-state assignments}.
+\newblock \emph{Phys. Rev. A}, 66:\penalty0 062111, 2002.
+\newblock \doi{10.1103/PhysRevA.66.062111}.
+
+\bibitem[Leifer and Spekkens(2014)]{leifer}
+M.~S. Leifer and Robert~W. Spekkens.
+\newblock {A Bayesian approach to compatibility, improvement, and pooling of quantum states}.
+\newblock \emph{J. Phys. A}, 47:\penalty0 275301, 2014.
+\newblock \doi{10.1088/1751-8113/47/27/275301}.
+
+\bibitem[Hughston et~al.(1993)Hughston, Jozsa, and Wootters]{hjw}
+Lane~P. Hughston, Richard Jozsa, and William~K. Wootters.
+\newblock {A complete classification of quantum ensembles having a given density matrix}.
+\newblock \emph{Phys. Lett. A}, 183:\penalty0 14--18, 1993.
+\newblock \doi{10.1016/0375-9601(93)90880-9}.
+
+\bibitem[Fuchs and Stacey(2019)]{FS}
+Christopher~A. Fuchs and Blake~C. Stacey.
+\newblock {QBism: Quantum Theory as a Hero's Handbook}, 2019.
+\newblock \href{https://arxiv.org/abs/1612.07308v3}{arXiv:1612.07308v3}.
+
+\bibitem[Fuchs and Stacey(2025)]{Polish}
+Christopher~A. Fuchs and Blake~C. Stacey.
+\newblock {QBism, Polishing Some Points}, 2025.
+\newblock \href{https://arxiv.org/abs/2512.14122v1}{arXiv:2512.14122v1}.
+
+\bibitem[Schack(2024)]{schack}
+R{\"{u}}diger Schack.
+\newblock {When will Two Agents Agree on a Quantum Measurement Outcome? Intersubjective Agreement in QBism}.
+\newblock \emph{Int. J. Theor. Phys.}, 63:\penalty0 254, 2024.
+\newblock \doi{10.1007/s10773-024-05790-w}.
+
+\bibitem[Friederich(2011)]{fri}
+Simon Friederich.
+\newblock {How to spell out the epistemic conception of quantum states}.
+\newblock \emph{Stud. Hist. Philos. Mod. Phys.}, 42:\penalty0 149--157, 2011.
+\newblock \doi{10.1016/j.shpsb.2011.01.002}.
+
+\bibitem[Healey(2026)]{healey}
+Richard Healey.
+\newblock {A Pragmatist Understanding of Quantum Mechanics}, 2026.
+\newblock \href{https://arxiv.org/abs/2604.02197v1}{arXiv:2604.02197v1}.
+
+\bibitem[Berghofer(2024)]{bergh}
+Philipp Berghofer.
+\newblock {Quantum Probabilities Are Objective Degrees of Epistemic Justification}, 2024.
+\newblock \href{https://arxiv.org/abs/2410.19175v1}{arXiv:2410.19175v1}.
+
+\bibitem[Pusey et~al.(2012)Pusey, Barrett, and Rudolph]{pbr}
+Matthew~F. Pusey, Jonathan Barrett, and Terry Rudolph.
+\newblock {On the reality of the quantum state}.
+\newblock \emph{Nat. Phys.}, 8:\penalty0 475--478, 2012.
+\newblock \doi{10.1038/nphys2309}.
+
+\bibitem[Bong et~al.(2020)Bong, Utreras-Alarc{\'{o}}n, Ghafari, Liang, Tischler, Cavalcanti, Pryde, and Wiseman]{bong}
+Kok-Wei Bong, An{\'{i}}bal Utreras-Alarc{\'{o}}n, Farzad Ghafari, Yeong-Cherng Liang, Nora Tischler, Eric~G. Cavalcanti, Geoff~J. Pryde, and Howard~M. Wiseman.
+\newblock {A strong no-go theorem on the Wigner's friend paradox}.
+\newblock \emph{Nat. Phys.}, 16:\penalty0 1199--1205, 2020.
+\newblock \doi{10.1038/s41567-020-0990-x}.
+
+\bibitem[{Yusuf Kaan {\"O}{\u g}{\"u}t}(2026{\natexlab{b}})]{previous}
+{Yusuf Kaan {\"O}{\u g}{\"u}t}.
+\newblock {Partial quantum probabilities and the limits of fixed path readout}.
+\newblock Preliminary combined manuscript, version 5, superseded, 2026{\natexlab{b}}.
+
+\bibitem[Gau and Wu(1998)]{gau}
+Hwa-Long Gau and Pei~Yuan Wu.
+\newblock {Numerical range of $S(\phi)$}.
+\newblock \emph{Linear Multilinear Algebra}, 45:\penalty0 49--73, 1998.
+\newblock \doi{10.1080/03081089808818577}.
+
+\bibitem[Wu(2000)]{wu}
+Pei~Yuan Wu.
+\newblock {Polygons and numerical ranges}.
+\newblock \emph{Am. Math. Mon.}, 107:\penalty0 528--540, 2000.
+\newblock \doi{10.1080/00029890.2000.12005232}.
+
+\end{thebibliography}

@@ -1,0 +1,637 @@
+% !TeX program = pdflatex
+% Run pdflatex, bibtex, pdflatex, pdflatex. Diagrams are embedded.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage{bm,graphicx,tikz,booktabs}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[margin=27mm,top=25mm,bottom=26mm,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{pine}{HTML}{12665F}
+\definecolor{ember}{HTML}{A64820}
+\definecolor{graphite}{HTML}{243448}
+\definecolor{axisgray}{HTML}{7E8B96}
+\definecolor{linkblue}{HTML}{154A73}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\hypersetup{pdfauthor={Yusuf Kaan Öğüt},pdftitle={Cross-Probability Links: Partial objective chance and epistemic quantum states},pdfsubject={Philosophy of physics and quantum foundations}}
+\makeatletter
+\def\ps@study{\def\@oddhead{\small\sffamily\color{pine}Cross-Probability Links\hfill\color{graphite}Yusuf Kaan Öğüt}\let\@evenhead\@oddhead
+\def\@oddfoot{\hfill\small\thepage\hfill}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{study}
+\providecommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.12em}
+\setlength{\parskip}{1.2pt plus .45pt minus .2pt}
+\setlength{\bibsep}{4pt plus .5pt}
+\setlength{\abovecaptionskip}{6pt}
+\setlength{\belowcaptionskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\renewcommand{\Re}{\operatorname{Re}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\figfont}{\sffamily\small}
+\clubpenalty=10000\widowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\tr}{\operatorname{Tr}}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\id}{I}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\prj}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\K}{\mathcal K}
+\newcommand{\B}{\mathcal B}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Dt}{D_{\mathrm{tr}}}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+
+\title{\sffamily\bfseries\color{graphite}\LARGE Cross-Probability Links\\[5pt]
+       \large Partial objective chance and epistemic quantum states}
+\author{Yusuf Kaan Öğüt\\[1pt]\small\href{mailto:yugusugufkagagan@gmail.com}{\texttt{yugusugufkagagan@gmail.com}}}
+\date{\small December 2026 \quad$\cdot$\quad Research preprint, version 1}
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+A path detector is set to operate after everyone has left. Does it make sense to say, before it fires, that the chance of path zero is three quarters, even if nobody has assigned a quantum state? I defend a limited affirmative answer. One must specify a preparation mechanism, its open inputs, the time of conditioning and the test. A probability that survives every allowed replacement of the open input is a candidate for a physical chance at that level. I state the additional interpretive commitment this requires. In quantum theory the criterion is an operator identity. A further test compares two ways of selecting runs. If their conditional predictions agree on all inputs and their selection probabilities are nonproportional, the shared prediction must be constant. I give a quantitative version, a finite qutrit test, and examples in which agreement on individual preparations fails on their mixtures. The analysis distinguishes state assignment, mechanism-level chance and access to records. It also identifies what a measurement could settle and what would remain a question of interpretation.
+\end{abstract}
+
+\section{An unattended detector}\label{sec:intro}
+
+Imagine that a laboratory is sealed at midnight. A pulse later sends a particle into two paths. The apparatus then couples one path to an internal marker. An autonomous detector will register one of the paths. No one has to calculate a wave function for the pulse to run. Does the apparatus already give path zero a chance of three quarters?
+
+A reply about what a well-informed physicist should believe answers a closely related question. My question concerns what would still obtain if that physicist had never existed. An observer can discover the result at noon and give the past event probability one. The proposed chance concerns the earlier interaction, at a time when the outcome was still pending. Nothing about the later discovery by itself fixes the earlier number.
+
+Consider an additional complication. The marker comes from a second laboratory. It can arrive in different states, including states entangled with a retained reference. Which features of this upstream history matter? There are two unhelpful extremes. If we demand that every possible microscopic input be specified in advance, we may have silently required a full state. If we define the admissible inputs to be exactly those that predict three quarters, the question has been answered by definition.
+
+I propose fixing the physical interface first. Hold the pulse, the arm operations, the incoming path and the detector fixed. Allow every input at the marker port that the specified quantum model permits. Derive which outcome probabilities survive. Under a further realist assumption, a surviving probability is a chance of the specified mechanism for this trial. An invariant may exist for one question when the rest of the state remains open. A different detector, or a different way of sorting histories, may fall outside the scope of that chance.
+
+I call an equality of predictions that survives common changes upstream a \emph{cross-probability link}. The name acknowledges the question about communication across perspectives raised by Adlam and Rovelli~\cite{AR}. The relation here concerns possible probability assignments before a test. It carries no implication that two observers must have the same experience or that a past event has left a readable record.
+
+There are two reasons to introduce the relation in addition to the ordinary requirement of invariance. First, it can be assessed without proposing a numerical chance. Second, it can fail even if an observer finds identical probabilities in each of several carefully chosen preparations. Section~\ref{sec:link} makes explicit the role of mixing and selection. The \href{https://github.com/basketktri-ux/fixed-path-readout-rigidity/tree/v1.0.0}{companion paper}~\cite{companion} asks how well a single device can read a path when the same source is asked to produce several phases. The central example in both papers uses precisely the same path and marker dynamics.
+
+\section{What is being held fixed?}\label{sec:mechanism}
+
+\subsection{Histories, tests and the choice of interface}
+
+A preparation description $\mathsf P$ fixes a time, an incoming port $K$, specified initial conditions on the other ports, the intervening operations, any selection rule and the physical test. The test includes a reference frame and an outcome convention. An open port is a location where we allow the input to be replaced while keeping those operations intact. This is a physical claim about modularity. It may fail, for instance, if the marker controls the pulse generator through an unmodelled wire.
+
+I use three restrictions to discipline the choice.
+\begin{enumerate}
+ \item Specify the interface from the construction of the device and the timing of its controls, before comparing the predictions whose status is in dispute. List any independent calibration evidence.
+ \item At a declared open port include the whole physical input class, its mixtures and the possibility of correlations with an isolated reference. If a conservation law restricts this class, identify the sector and the evidence for it.
+ \item Retain a distinction between upstream selection and conditioning on a later consequence of the test. If the indicator is generated downstream, its use defines a different conditional question. A record of the answer cannot be treated as one more arbitrary upstream input.
+\end{enumerate}
+These restrictions borrow the concern with stability under intervention from the literature on causal explanation~\cite{woodward}. They do not select a unique description of every possible laboratory. The reference-class problem applies with particular force whenever a preparation can be described at different levels~\cite{hajek}. The proposal is explicitly indexed to a description with physical content. Two incompatible choices that purport to describe the very same intervention require investigation.
+
+\subsection{The mathematical criterion}
+
+Use finite-dimensional complex spaces. A trace-preserving quantum channel $\Phi$ maps inputs on $K$ to the system at the test. For an effect $0\preceq E\preceq I$ write $\Phi^*$ for the trace dual and define
+\begin{equation}
+ \mathcal I_\Phi=\{X=X^\dagger:\ \Phi^*(X)=c_\Phi(X)I
+                     \text{ for some real }c_\Phi(X)\}.
+ \label{eq:domain}
+\end{equation}
+On effects this is exactly the domain of input-independent Born probabilities. The necessity follows by using all unit vectors and polarizing. The sufficiency follows by taking a trace. The domain is a real linear space containing $I$. The functional $c_\Phi$ is positive and unital. It adds over outcomes whose sum is an effect. It need not be defined on every refinement of such an outcome. Scalar compressions and constant outputs on a code space are familiar in quantum information~\cite{ckz,kribs}.
+
+For a trace-nonincreasing operation $\Psi$ representing a selected branch, put
+\begin{equation}
+ A=\Psi^*(E),\qquad B=\Psi^*(I),\qquad
+ f(\sigma)=\frac{\tr(A\sigma)}{\tr(B\sigma)},\qquad 0\preceq A\preceq B .
+ \label{eq:conditional}
+\end{equation}
+The denominator is the probability of selection. We require $B\ne0$ and use the ratio only for inputs with positive selection probability. The criterion becomes $A=cB$. It is equivalent to constancy on this domain, since the full-rank states belong to it and span the Hermitian space. A zero-probability branch has no conditional probability by this rule.
+
+The same identity controls correlated upstream evidence. Let $R$ be an isolated reference and $D$ an effect on $R$. For every joint input $\sigma_{KR}$,
+\begin{equation}
+ \tr[(A\otimes D)\sigma_{KR}]=c\,\tr[(B\otimes D)\sigma_{KR}].
+ \label{eq:reference}
+\end{equation}
+Thus even sorting by a result on $R$ preserves the probability when the joint condition has positive probability. This argument uses the absence of a later interaction from the apparatus back to $R$. A memory carried through the apparatus need not satisfy this independence. One can also reverse the implication by taking $D=I$ and product states.
+
+\subsection{The commitment about chance}\label{sec:commit}
+
+The operator identity has a mathematical content that a personalist, a pragmatist and a realist can all use. I add a separate postulate.
+
+\begin{quote}
+\emph{Mechanism-level chance.} Given a physically specified preparation, an actual pending test and an independently justified class of input replacements, take the invariant Born probabilities to be single-trial chances of the mechanism. Where the invariant value does not exist, withhold a single chance at that level of description.
+\end{quote}
+
+The objectivity claimed here is independence from the person doing the calculation, conditional on the stated physical facts. The index $\mathsf P$ matters as much as the specified outcome. The postulate is silent about mechanisms that will never be realized. It uses counterfactual input changes to characterize an actual device, without requiring outcomes for unperformed incompatible tests.
+
+Why take this extra step? In the example to follow, an equation in the dynamics explains why replacing the marker, even in a way chosen by a remote experimentalist, changes a whole family of fringe predictions while leaving the path rate intact. It identifies a feature of the apparatus that can be used to design other physical processes, including an automated random choice, before anyone has formed a credence. Treating that feature as a disposition of the working arrangement gives a common explanation of its prospective uses and its behavior in unattended runs. This motivation is close to propensity accounts that locate probability in generating conditions~\cite{popper}. I take the chance as a probabilistic feature of the arrangement, without trying to reduce every conditional probability, including inverse inference about the source, to a causal propensity.
+
+There is a cost. A norm governing rational expectations can track exactly the same physical invariance. Treating it as a single-case feature of the world requires accepting a lawlike probabilistic link between the specified operation and its outcome. The present proposal assumes the Born framework for these tests. It neither explains the origin of the Born rule nor infers a propensity from an observed frequency. The motivation for realism remains open to disagreement even when every displayed equation is accepted.
+
+\section{Deriving three quarters before assigning a marker state}\label{sec:pulse}
+
+Prepare path $\ket{0}$ and let a calibrated interaction generate $R_y(\theta)=\exp(-\ii\theta Y/2)$, with $Y$ the Pauli matrix. A subsequent controlled unitary leaves the marker alone on path zero and applies $U$ on path one. The control is diagonal in the detector basis. The resulting isometry on a marker vector $\psi$ is
+\begin{equation}
+ V\psi=\cos(\theta/2)\ket{0}\otimes\psi
+       +\sin(\theta/2)\ket{1}\otimes U\psi .
+ \label{eq:pulse}
+\end{equation}
+Here the initial path, rotation generator, pulse area, timing and controlled interaction were specified before calculating a path probability. In the ideal model $\theta$ can be fixed by an independently characterized Hamiltonian and duration. A fit of $\theta$ to the very frequencies one seeks to explain would remove that evidential independence.
+
+For the channel $\Phi(\sigma)=\tr_M(V\sigma V^\dagger)$ and $E_0=\prj{0}$,
+\begin{equation}
+ V^\dagger(E_0\otimes I)V=\cos^2(\theta/2)I.
+\end{equation}
+At $\theta=\pi/3$ the result is $q=3/4$. The conclusion is available even when nobody has assigned a marker state. Specifying a prepared incoming path and a calibrated operation already amounts to substantial physical information. An account that leaves all preparation facts open would have no route to this number.
+
+For $0<\theta<\pi$, put $\kappa=\sqrt{q(1-q)}$ and $w=\tr(U\sigma)$. The path state and the interference probability for $E_{X+}=(I+X)/2$ are
+\begin{equation}
+ \rho(w)=\begin{pmatrix}q&\kappa\bar w\\\kappa w&1-q\end{pmatrix},
+ \qquad p_{X+}=\tfrac12+\kappa\Re w .
+ \label{eq:disk}
+\end{equation}
+Take $U$ to be a cyclic shift on a three-dimensional marker. Its eigenvalues are the cube roots of unity. The allowed $w$ fill their triangle, by varying the spectral weights. Because the vertices are noncollinear, an effect has constant probability across these states exactly when it is diagonal in the path basis. For this mechanism, the path question defines a proper, nontrivial domain of precise predictions.
+
+Even the path value has a specified range of validity. If marker input $i$ also controls the pulse angle $\theta_i$, the compressed effect can be $\sum_i\cos^2(\theta_i/2)\prj i$. Different diagonal entries supply a direct counterexample to invariance. A passive change of coordinates on both state and effect always preserves their trace pairing. The marker replacement considered here changes a physical input at fixed test, which is a stronger demand.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily,text=graphite,
+ block/.style={draw=graphite,rounded corners=1.8pt,minimum height=9mm,align=center,inner sep=5pt},
+ route/.style={->,>=stealth,draw=pine,thick}]
+ \node[block,fill=pine!6] (s) at (0,0) {Open port\\$\sigma$};
+ \node[block] (fil) at (2.6,0) {Two filters\\$D_0,D_1$};
+ \node[block,fill=ember!6] (flag) at (5.7,1.17) {Stored flag $i$};
+ \node[block,fill=pine!6] (v) at (5.7,-.1) {Fixed pulse\\and control $V$};
+ \node[block] (z) at (9.25,-.1) {Path or fringe\\test $E$};
+ \node[block] (mem) at (9.25,-1.55) {Outgoing marker};
+ \draw[route] (s)--(fil);
+ \draw[route] (fil.east)--(v.west);
+ \draw[route] (v)--(z);
+ \draw[route] (v.south) |- (mem.west);
+ \draw[->,>=stealth,ember,thick,dashed] (fil.north) |- (flag.west);
+ \node[anchor=west,ember,font=\footnotesize\sffamily] at (7.2,1.17) {Sort runs by $i$};
+\end{tikzpicture}
+\caption{\label{fig:flag}A flag is produced before the path interaction. Its selection probability can depend on the input. The outgoing marker has already encountered the path control. These two records condition different questions. Omitting the filters gives the apparatus of Eq.~\eqref{eq:pulse}.}
+\end{figure}
+
+\section{When agreement forces a constant}\label{sec:link}
+
+Two laboratories may compare conditional rates while retaining different sets of runs. Or a single instrument may sort runs by two prior flags, as in Fig.~\ref{fig:flag}. For a common input space let $(A_i,B_i)$, $i=0,1$, describe the two questions, with $0\preceq A_i\preceq B_i\preceq I$, $B_i\ne0$. Put $a_i(\sigma)=\tr(A_i\sigma)$, $b_i(\sigma)=\tr(B_i\sigma)$ and $f_i=a_i/b_i$. A link means
+\begin{equation}
+ f_0(\sigma)=f_1(\sigma)
+ \quad\text{for every $\sigma$ for which both sides are defined.}
+ \label{eq:link}
+\end{equation}
+Common input means the same replaceable preparation for the comparison. An experiment uses repeated trials. There is no requirement to copy an unknown quantum state. A pair of actual flags has $B_0+B_1=I$ if exhaustive, but the mathematics allows two distinct devices.
+
+\begin{theorem}[Conditional agreement]\label{th:link}
+Suppose Eq.~\eqref{eq:link} holds on all density matrices of the common input space.
+\begin{enumerate}
+ \item If $B_0=\lambda B_1$ for some $\lambda>0$, then $A_0=\lambda A_1$. The common prediction can vary with the input.
+ \item If $B_0,B_1$ are linearly independent, there is a unique $c\in[0,1]$ such that
+ \begin{equation}
+ A_0=cB_0,\qquad A_1=cB_1.
+ \label{eq:common}
+ \end{equation}
+\end{enumerate}
+Each stated operator condition is also sufficient for the link.
+\end{theorem}
+
+\begin{proof}
+Use full-rank states first, so both denominators are positive. The proportional case follows by clearing the denominators and using linearity. In the second case let $\sigma,\tau$ be two such states. In the mixture $s\sigma+(1-s)\tau$, $0<s<1$, the conditional weight of $\sigma$ on branch $i$ is
+\begin{equation}
+ w_i(s)=\frac{s b_i(\sigma)}{s b_i(\sigma)+(1-s)b_i(\tau)} .
+\end{equation}
+If the two inputs have common values $f(\sigma),f(\tau)$, equality at the mixture gives
+\begin{equation}
+ [w_0(s)-w_1(s)][f(\sigma)-f(\tau)]=0.
+ \label{eq:mix}
+\end{equation}
+Different values of $b_0/b_1$ force the first factor to be nonzero. Such a pair exists since the $B_i$ are independent. Every other full-rank state differs in this ratio from at least one member of the pair. Hence every full-rank state has the same conditional value $c$. By linearity $A_i-cB_i$ has zero trace pairing with all Hermitian matrices. The operator identities extend to the boundary and also prove the converses.
+\end{proof}
+
+The argument is a form of the reweighting behind the classical problem of collapsibility~\cite{greenland}. Its elementary proof also works for affine probabilities on general convex state spaces when selection rates are positive. The specifically quantum input here is the class of coherent replacements, the representation by positive operators and the possibility of testing their exceptions by interference. I use the result to operationalize the proposed criterion. I make no priority claim for the underlying algebra of ratios.
+
+\paragraph{Why mixtures matter.}
+Take a classical bit $x$. On pure inputs let both flags perfectly report whether $x=0$. Make flag zero occur with probabilities $3/4$ and $1/4$ on the two inputs, respectively, and use the complementary probabilities for flag one. The conditional predictions agree on each bit value. On a fair mixture the predictions are $3/4$ and $1/4$. Conversely, if the selection rates are both $1/2$ on every input, agreement across flags is compatible with an arbitrarily input-dependent law. A genuine difference between the ways of selecting runs is doing essential work in Theorem~\ref{th:link}.
+
+\subsection{A quantitative version}\label{sec:robust}
+
+Suppose $B_i\succ0$ and $|f_0-f_1|\le\epsilon$ uniformly. Write
+$\ell(\sigma)=\log[b_0(\sigma)/b_1(\sigma)]$ and let $L$ be its range width. For two inputs define
+\[
+ d(\sigma,\tau)=\tanh\!\left(\frac{|\ell(\sigma)-\ell(\tau)|}{4}\right).
+\]
+This is the largest difference $|w_0(s)-w_1(s)|$ over mixture weights. Indeed put $x=s/(1-s)$ and $r_i=b_i(\sigma)/b_i(\tau)$. The difference in magnitude is $x|r_0-r_1|/[(1+xr_0)(1+xr_1)]$. It is maximal at $x=1/\sqrt{r_0r_1}$.
+
+\begin{proposition}[Sensitivity to selection]\label{pr:robust}
+For either $i$,
+\begin{equation}
+ d(\sigma,\tau)|f_i(\sigma)-f_i(\tau)|\le 2\epsilon.
+ \label{eq:robust}
+\end{equation}
+If $L>0$, there is a common number $c\in[0,1]$ for which
+\begin{equation}
+ |f_i(\sigma)-c|\ \le\
+ \frac{2\epsilon}{\tanh(L/8)}+\frac{\epsilon}{\tanh(L/4)}+\epsilon
+ \quad\text{for both branches and all inputs.}
+ \label{eq:global}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Compare the branch-zero mixture prediction with the branch-one prediction formed using the two branch-zero endpoint values. Replacing the latter by their actual branch-one values contributes at most $\epsilon$. The mixture itself contributes at most another $\epsilon$. Optimizing over $s$ proves Eq.~\eqref{eq:robust}, and exchange of indices gives the other case. Choose inputs realizing the two extrema of $\ell$ and take $c$ as the midpoint of their branch-zero predictions. Every input is at log-ratio distance at least $L/2$ from one extreme. Use Eq.~\eqref{eq:robust} for that pair and for the two extremes, then allow $\epsilon$ to change branches.
+\end{proof}
+
+The estimate may be vacuous for nearly proportional selection rates. It specifies a limitation on what agreement alone can establish. The result becomes informative when the mechanisms sort inputs differently enough for the available precision.
+
+\subsection{One marker, two flags}
+
+Place a filter on the qutrit before the pulse in Eq.~\eqref{eq:pulse}. Let
+\begin{equation}
+ D_0=\operatorname{diag}(\sqrt3/2,1/2,1/\sqrt2),\qquad
+ D_1=\operatorname{diag}(1/2,\sqrt3/2,1/\sqrt2).
+ \label{eq:filters}
+\end{equation}
+The flag $i$ represents the operation $\sigma\mapsto D_i\sigma D_i$. The selection effects $B_i=D_i^2$ sum to $I$. Their ratios on $e_0$ and $e_1$ are $3$ and $1/3$, so $L=\log 9$ and $d(e_0,e_1)=1/2$ with vector arguments denoting pure states. For the path test, $A_i=D_i\Phi^*(E_0)D_i=qB_i$. In the ideal model the two path rates agree before we insert the value of the pulse angle.
+
+Replace the path detector with an $X$ test. On each computational basis input the two predictions are $1/2$. On $(e_0+e_2)/\sqrt2$, the two real overlaps after normalization are $\sqrt6/5$ and $\sqrt2/3$. Their interference probabilities differ by $\kappa(\sqrt6/5-\sqrt2/3)$. The same device thus supplies a link, a failure of a link and an explanation of why a test restricted to three basis inputs can miss the difference.
+
+An investigator could instead learn only that the two conditional path rates agree on the full input domain, that the selectors are nonproportional and that a reference input gives $3/4$. Theorem~\ref{th:link} would propagate that value to the whole domain without assuming it in the definition of admissible inputs. A finite experiment can bound the error in this inference.
+
+\section{Two finite tests for a qutrit}\label{sec:finite}
+
+\subsection{A quadratic test with 45 settings}
+
+The assertion in Eq.~\eqref{eq:link} quantifies over a continuum. To see its empirical content, define the homogeneous quadratic polynomial
+\begin{equation}
+ R(\sigma)=a_0(\sigma)b_1(\sigma)-a_1(\sigma)b_0(\sigma).
+ \label{eq:residual}
+\end{equation}
+Choose $d^2$ linearly independent density matrices $P_i$ on a $d$-dimensional input. Evaluate $R$ on these matrices and their pairwise midpoints. If all values vanish, the associated symmetric bilinear form vanishes on a basis of pairs, so $R$ is identically zero. This needs $d^2(d^2+1)/2$ settings. There is no claim of minimality.
+
+For a qutrit, take the nine projectors on the cyclic permutations of $(0,1,-\omega^k)^{\mathsf T}/\sqrt2$ for $k=0,1,2$ and $\omega=\exp(2\pi\ii/3)$. They form the Hesse symmetric informationally complete set~\cite{tabia}. Direct products give $\tr(P_iP_j)=1/4$ for $i\ne j$, so their Gram matrix is nonsingular. Each state has the expansion
+\begin{equation}
+ \sigma=\sum_{i=1}^9 c_iP_i,\qquad c_i=\frac{4\tr(P_i\sigma)-1}{3},
+ \qquad \sum_i c_i^2=\frac{4\tr(\sigma^2)-1}{3}\le1.
+ \label{eq:sic}
+\end{equation}
+The coefficients can be negative. Only the nine preparations and their 36 physical mixtures are needed in the laboratory.
+
+\begin{proposition}[Finite residual bound]\label{pr:finite}
+If $|R|\le\delta$ on the 45 settings, then $|R(\sigma)|\le25\delta$ on every qutrit state. If the two selectors are as in Eq.~\eqref{eq:filters}, then
+\begin{equation}
+ \sup_\sigma|f_0(\sigma)-f_1(\sigma)|\le (400/3)\delta .
+ \label{eq:finite}
+\end{equation}
+\end{proposition}
+\begin{proof}
+The diagonal entries of the bilinear form in the $P_i$ basis are bounded by $\delta$ in magnitude. The off-diagonal entries are $2R((P_i+P_j)/2)-[R(P_i)+R(P_j)]/2$, of magnitude at most $3\delta$. Hence
+\[
+ |R(\sigma)|\le\delta\left[3\left(\sum_i|c_i|\right)^2-2\sum_i c_i^2\right]
+ \le25\delta
+\]
+by Cauchy--Schwarz and Eq.~\eqref{eq:sic}. The selectors obey $b_0+b_1=1$ and $1/4\le b_i\le3/4$, so $b_0b_1\ge3/16$. Division proves Eq.~\eqref{eq:finite}.
+\end{proof}
+
+\paragraph{Counts and limitations.}
+For the two exhaustive flags, at each setting estimate the two joint probabilities $a_0,a_1$ and the flag probability $b_0$ as frequencies from $N$ independent trials. Set $\widehat b_1=1-\widehat b_0$. By Hoeffding's inequality~\cite{hoeff} and a union bound, with probability at least $1-\alpha$ all 135 estimates have error at most $\eta=\sqrt{\log(270/\alpha)/(2N)}$. No independence between the three frequencies within one setting is required. Since $a_0+a_1\le1$ and $\widehat b_0+\widehat b_1=1$, the error in $R$ at each setting is at most $2\eta$. Thus $\delta=\max_{\rm settings}|\widehat R|+2\eta$ is a simultaneous upper bound to use in Proposition~\ref{pr:finite}. An observed $|\widehat R|>2\eta$ at any setting rejects the exact link at level $\alpha$ under these assumptions.
+
+The constants are deliberately conservative. At $\alpha=0.05$ and $10^6$ trials per setting, even zero empirical residuals give only about $0.55$ for the upper bound in Eq.~\eqref{eq:finite}. A sharp test of the specified pulse is easier than this uniform test of arbitrary input dependence. The result explains in what sense a link can be falsified. No finite list of successful trials establishes an exact, mind-independent chance.
+
+\subsection{Nine settings when the question is constancy}\label{sec:nine}
+
+There is a shorter route when the aim is to find one number that fits both branches. It uses the individual counts, which contain more information than the value of $R$ alone. With nonproportional selectors, Theorem~\ref{th:link} makes the two exact questions equivalent. Under sampling noise the two bounds measure different errors.
+
+Use just the nine projectors $P_j$. On each of $N$ independent trials per setting, record the flag and whether the outcome occurred. Write $a_{ij}$ and $d_{ij}$ for the joint probabilities of flag $i$ with success and failure, respectively. Let hats denote empirical frequencies and put
+\begin{align}
+ \eta_9&=\sqrt{\frac{\log(72/\alpha)}{2N}},\qquad
+ \widehat b_{ij}=\widehat a_{ij}+\widehat d_{ij},\nonumber\\
+ E(c)&=\max_{i,j}|\widehat a_{ij}-c\widehat b_{ij}|,\qquad 0\le c\le1.
+ \label{eq:fit}
+\end{align}
+
+\begin{proposition}[A common value estimated from the data]\label{pr:nine}
+With probability at least $1-\alpha$, simultaneously for every $c\in[0,1]$, input $\sigma$ and branch $i$,
+\begin{equation}
+ |a_i(\sigma)-c b_i(\sigma)|\le 3[E(c)+\eta_9].
+ \label{eq:nine}
+\end{equation}
+For the filters of Eq.~\eqref{eq:filters}, put $E_*=\min_c E(c)$ and let $\hat c$ be any minimizer. On the same event,
+\begin{align}
+ \sup_{i,\sigma}|f_i(\sigma)-\hat c|&\le12(E_*+\eta_9),\nonumber\\
+ \sup_\sigma |f_0(\sigma)-f_1(\sigma)|&\le16(E_*+\eta_9).
+ \label{eq:ninecond}
+\end{align}
+\end{proposition}
+\begin{proof}
+Hoeffding's inequality and a union bound give error at most $\eta_9$ on all 36 frequencies. The signed residual on each projector is $(1-c)a_{ij}-cd_{ij}$. Its error is at most $\eta_9$ for every $c$, including a value chosen after observing the data. By Eq.~\eqref{eq:sic} the sum of the absolute expansion coefficients of any state is at most three. Linearity gives Eq.~\eqref{eq:nine}. For the specified filters divide by $b_i\ge1/4$ and use $1/b_0+1/b_1=1/(b_0b_1)\le16/3$ for the difference.
+\end{proof}
+
+To compute $E_*$, keep the observed pairs $(a,b)=(\widehat a_{ij},\widehat b_{ij})$ with $b>0$. Each imposes the interval $[(a-E)/b,(a+E)/b]$ on $c$. Their intersection first becomes nonempty at
+\[
+ E_*=\max_{(a,b),(a',b')}\frac{ab'-a'b}{b+b'}.
+\]
+Indeed every lower endpoint must be below or equal to every upper endpoint. The centers lie in $[0,1]$, so clipping the intersection to this range is harmless. A missing flag imposes no constraint at that setting.
+
+For $\alpha=0.05$ and $N=10^6$, a perfect empirical fit now gives upper bounds of $0.0229$ and $0.0306$, respectively. These are illustrations conditional on a fit. The fit asks whether any single probability survives all replacements. It receives no prior value for that probability.
+
+If the selector effects are unknown, reconstruct $\widehat B_i=\sum_j\widehat b_{ij}(4P_j-I)/3$. The same frequency event implies $\|\widehat B_i-B_i\|_{\rm op}\le6\eta_9$ by Eq.~\eqref{eq:sic}. One may therefore divide Eq.~\eqref{eq:nine} by $\lambda_{\min}(\widehat B_i)-6\eta_9$ when this is positive. A rare flag can make this estimate uninformative. If the selectors are proportional, failure of a common constant need not be a failure of conditional agreement.
+
+\section{Chance, assignment and physical access}\label{sec:assignment}
+
+\subsection{What an agent can complete}
+
+Let $\mathcal K$ denote the set of density operators satisfying the predictions that an agent is warranted in using. This set depends on evidence. The image $\{\Phi(\sigma):\sigma\in\D(K)\}$ depends on the mechanism. They need not agree. For example, a reliable report of just the path constraint permits the entire disk
+\begin{equation}
+ D_q=\left\{ \rho(w): |w|\le1\right\},
+ \qquad \rho(w)\ \text{as in Eq.~\eqref{eq:disk}} .
+\end{equation}
+Its radius follows from positivity. A second agent who also knows that the coupling is the three-cycle can restrict the normalized coordinate to the triangle. Appendix~\ref{app:disk} quantifies the best coverage of the disk by a single finite-dimensional preparation subspace. This distinction is important whenever one treats a set of possible assignments as if it were itself a physical source.
+
+Suppose two agents know the value $q=3/4$ from an independently justified report, but have no information about the marker. They could use
+\begin{equation}
+ \rho_\pm=\frac14\begin{pmatrix}3&\pm1\\\pm1&1\end{pmatrix}.
+\end{equation}
+Both give $3/4$ for the path and $1/2$ for $Y+$. Their $X+$ predictions are $3/4$ and $1/4$. Of the first two agreements, only the path prediction follows from the report. An imaginary off-diagonal element can change the $Y+$ probability. In fact the negative real assignment lies outside the triangle of the specified cycle, since $-1/\sqrt3<-1/2$. An agent who learns the dynamics must reconsider it.
+
+More generally, for an effect with entries $E_{00}=a$, $E_{11}=d$, $E_{01}=b$, the expectation over $D_q$ ranges through
+\begin{equation}
+ [qa+(1-q)d-2\kappa|b|,\ qa+(1-q)d+2\kappa|b|].
+ \label{eq:range}
+\end{equation}
+This is a range of admissible predictions. The same range admits at least three readings. There could be a hidden precise chance unknown to the agents. The chance itself might be imprecise. Or there may be no single chance of this test attributable to the coarse mechanism. I adopt the third option at that descriptive level. A finer mechanism may still supply a precise chance. I do not infer either a fundamental gap in nature or an interval-valued property from an observer's ignorance.
+
+There are precedents for several parts of this distinction. Imprecise probability theory studies the domain on which lower and upper probabilities agree~\cite{derr}. Sets of quantum states can encode uncertainty about predictions~\cite{ben,devos}. Accounts of imprecise objective chance ask what happens when equally eligible descriptions of the laws disagree~\cite{fenton}. The present criterion instead starts with a specified set of physically possible input replacements. It then asks whether that mechanism alone has a single number to contribute. The numerical operation of taking a range cannot determine which of these projects one is pursuing.
+
+\subsection{Which agreements follow from the evidence?}
+
+The following finite-dimensional observation distinguishes logical consequences of a report from further assumptions about the mechanism. It uses the geometry of positive semidefinite slices~\cite{psd,heino}.
+
+\begin{proposition}[Effective support]\label{pr:span}
+Let $\K=\{\rho\succeq0\mid\tr(\rho F_i)=b_i,\ 0\le i\le k\}$
+be nonempty, with $F_i$ Hermitian, $F_0=\id$ and $b_0=1$.
+Let $S$ be the span of the ranges of all $\rho\in\K$, let $\Pi$
+project onto $S$, and put $r=\dim S$. Define the real operator space
+\begin{equation}
+ \LL=\operatorname{span}_{\R}\{\Pi F_i\Pi\mid 0\le i\le k\}
+ \quad\text{on }S .
+ \label{eq:L}
+\end{equation}
+Then $\dim\operatorname{aff}\K=r^2-\dim\LL$, and
+\begin{equation}
+ \tr(\rho E)\text{ is constant on }\K
+ \quad\Longleftrightarrow\quad \Pi E\Pi\in\LL .
+ \label{eq:span}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Finitely many feasible states have ranges spanning $S$. Their average
+$\rho_0$ is positive definite on $S$, since its kernel is the intersection
+of their kernels. Differences of feasible states lie in $\LL^\perp$
+for the trace inner product on Hermitian operators on $S$. Conversely,
+for every $H\in\LL^\perp$, both $\rho_0+tH$ and $\rho_0-tH$ are
+feasible for sufficiently small positive $t$. Hence the differences
+span $\LL^\perp$. This proves the dimension formula. A constant
+expectation annihilates all these differences, which is equivalent
+to membership of the compressed effect in $\LL$.
+\end{proof}
+
+For a support constraint alone the criterion is scalar compression. If an informationally complete set of probabilities is physically fixed and has a common Born representation, the density operator is unique. So too for a normalized noncontextual assignment on all effects, under the hypotheses of the generalized Gleason theorem~\cite{busch}. A model that claims to fix every probability while allowing different Born states for the very same tests would be inconsistent. Partiality has mathematical consequences.
+
+A minimal connection to credence is also needed. If an agent justifiably knows a mechanism-level chance and has no additional outcome-relevant evidence, I propose that the agent use that number for the specified test. This is a restricted use of Lewis's chance--credence connection~\cite{lewis}. It leaves room for legitimate ignorance of a calibration, for disagreement on other tests and for conditioning on new records. It does not prescribe a unique update for every agent or a unique density matrix for every report. Shared consequences of constraints are a weaker requirement than compatibility of the agents' entire bodies of evidence~\cite{caves,leifer}.
+
+\subsection{The same path marginal can give different access}\label{sec:reader}
+
+Here is a direct link to the companion's optimization. In the three-cycle example choose phases $\lambda_j=\exp(2\pi\ii j/3)$ and a separate pure marker input realizing each $w_j=r\lambda_j$. If the reader knows $j$, the two conditional marker vectors have overlap of magnitude $r$. Their Helstrom success is $g=(1+\sqrt{1-4q(1-q)r^2})/2$. If the source instead dephases each input in the eigenbasis of $U$, every $w_j$ and every path-qubit prediction is preserved. The two conditional marker states now coincide because the dephased input commutes with $U$. No marker test can beat the constant guess $\max(q,1-q)$.
+
+Between these cases one can optimize the pure inputs for a single binary decision rule without disclosing $j$. The table uses the trine result of the companion~\cite{companion}, whose upper bound is computer-assisted. The lower bound comes from a cyclic unitary and a rank-two measurement. The philosophical argument requires only the pure and dephased cases, which follow directly above.
+
+\begin{table}[!hb]
+\centering\small
+\caption{\label{tab:readout}Path probability $q=3/4$ at two different target radii. Each column fixes the same three path marginals across all rows. The final row gives the optimal guaranteed score across labels under the companion's three-dimensional design assumptions.}
+\begin{tabular}{@{}lrr@{}}\toprule
+Information and control & $|\rho_{10}|=0.40$ & $|\rho_{10}|=0.30$\\\midrule
+Path-zero probability & $0.75$ & $0.75$\\
+Dephased inputs, best reader & $0.75$ & $0.75$\\
+Pure inputs, separate readers & $0.80$ & $0.90$\\
+Designed inputs, one common reader & $0.760016$ & $0.896744$\\\bottomrule
+\end{tabular}
+\end{table}
+
+The different rows have a simple physical interpretation. A surviving path probability does not specify how well any particular agent can predict the path after inspecting a memory. Conversely, a memory may improve an agent's prediction without changing the earlier probability for the unsorted trial. The result concerns access to an impending measurement. Calling it the recovery of an earlier definite path would introduce a new assumption about events.
+
+\section{How far does the proposal go?}\label{sec:limits}
+
+\subsection{An objection from the choice of history}
+
+Consider a source which tosses a biased classical coin to prepare $\ket{0}$ or $\ket{1}$, retaining the result. A second source prepares either $\sqrt q\,\ket{0}+\sqrt{1-q}\,\ket{1}$ or $\sqrt q\,\ket{0}-\sqrt{1-q}\,\ket{1}$ with equal weights and also retains a label. The two unlabelled states are the same, with density matrix
+\begin{equation}
+ \bar\rho=q\prj{0}+(1-q)\prj1 .
+ \label{eq:ensemble}
+\end{equation}
+Independent runs yield $\bar\rho^{\otimes n}$ in both cases. Even collective tomography on the unlabelled systems cannot distinguish the preparations. This illustrates the nonuniqueness of ensembles for a density operator~\cite{hjw}.
+
+At the first source, the path probability conditional on a fixed label is zero or one. At the second it remains $q$ on both labels. If one opens a port at which those labels can be replaced, the first mechanism fails the invariance test and the second passes. If one fixes the entire randomized source before its internal draw, both sources give $q$. There is no contradiction between these statements. They describe different times or different intervention classes.
+
+The hard objection concerns a trial with a physically existing but inaccessible upstream label. Why should a coarse mechanism deserve the word chance if a finer description gives a different value? My answer is deliberately limited. A generalization that survives the declared replacements is a candidate for a chance of that arrangement. Where a retained label can be varied within the same declared interface and changes the probability, the generalization has failed. Where an investigator deliberately changes the interface, they must say which of the two questions they are asking. The account supplies no rule identifying a unique most fundamental chance among all possible physical histories. A view requiring such a quantity needs further dynamics or a rule selecting privileged histories.
+
+\subsection{A QBist can keep the predictions}
+
+In QBism a state assignment expresses an agent's personal probabilities, and a quantum measurement is an action with consequences for that agent~\cite{FS,Polish,schack}. A QBist can accept that an agent who models a device by Eq.~\eqref{eq:pulse} should use the resulting probabilities, while declining to assert that $3/4$ exists as a chance in an empty laboratory. Neither the operator identity nor the frequency test refutes that position. In particular, the probabilities used to calibrate a pulse may themselves be personal judgments for a QBist. Agreement between agents even in the limit would leave the ontological issue unsettled.
+
+The point of departure is quite specific. I take the fixed apparatus, including the conditions that license its physical model, to be capable of bearing a probabilistic property independently of anyone's endorsement. I allow a state used to complete the other predictions to be epistemic. The position has affinities with epistemic approaches to state assignment~\cite{fri} and with accounts on which quantum prescriptions admit objective assessment~\cite{healey,bergh}. The extra claim is about the physical bearer of the selected probabilities. Objectivity in the sense of justified advice alone does not imply it. Nor does using a density operator epistemically here supply the distributions over underlying states used in ontological-models theorems~\cite{pbr}.
+
+A critic might reasonably retain only the operational criterion and ask what is gained by the added chance postulate. It rules out treating an informed agent's mere change of opinion as a change of the path chance. It also requires a physical reason, such as a new control or a new conditioning event, for relocating that chance. These are explanatory commitments. A disciplined personalist can make the same laboratory decisions for different reasons. Discovering a difference in predicted counts would require an additional physical law on at least one side.
+
+\subsection{Predictions and the fate of event records}
+
+The cross-perspective proposal of Adlam and Rovelli concerns agreement when a variable that recorded an outcome is later read under suitable preservation conditions~\cite{AR}. A link in Eq.~\eqref{eq:link} can hold before any detector clicks. One can destroy every record of the flag after the run without changing which prior conditional law the instrument implemented. Conversely, two copies of the same recorded bit can agree perfectly for every run of a source whose bias varies. Perfect copying supplies no invariant bias.
+
+These distinctions also limit what the proposal says about the measurement problem. A physical event rule would have to state which interactions produce individual outcomes and what happens under a coherent reversal. The present argument uses a specified detector and the probabilities of its outcomes. It does not derive a rule for the occurrence of those outcomes. Extending it to absolute observed events in an experiment with reversible observers would require engaging the additional assumptions tested by Local Friendliness~\cite{bong}. Nothing in the path calculation resolves that question.
+
+\section{Conclusion}
+
+The unattended apparatus gives a clean example of partiality. A calibrated rotation and a controlled unitary fix the path probability across all states of an incoming marker. An interference probability remains open. The same distinction survives conditioning on arbitrary evidence from an isolated upstream reference, while a marker that has interacted with the path can improve a later prediction.
+
+The proposed links offer an independent way to look for this structure. If two selectors give the same conditional prediction throughout a mixture-closed input domain, inspect how their selection rates vary. Nonproportional rates force a constant under the hypotheses of Theorem~\ref{th:link}. That conclusion can be challenged with data without stipulating the constant in advance. Calling the constant a single-trial chance adds a commitment about the status of the physical model. The most important unresolved question is which preparation histories deserve to be held fixed in systems without a designed input port.
+
+\subsection*{Provenance and reproducibility}
+
+This paper and its technical companion~\cite{companion} develop an earlier combined draft~\cite{previous}. They share the controlled-path example. The companion proves the measurement optimization used in Table~\ref{tab:readout}. The present paper develops the conditional agreement test, its philosophical motivation and the distinction between accessible states and logical completions. The \href{https://github.com/basketktri-ux/cross-probability-links/tree/v1.0.0/verification}{verification directory} contains exact and numerical checks of the examples. There are no experimental data. The author originated the interpretive question and directed the project. OpenAI Codex contributed substantially to the literature search, formulation, proofs, internal review, code and English drafting. This manuscript has not undergone independent peer review.
+
+\clearpage\appendix
+\section{How well can a physical source cover the disk?}\label{app:disk}
+
+The disk $D_q$ underlying Eq.~\eqref{eq:range} describes what the path report leaves open. A fixed finite marker can leave precisely the same effects invariant and yet produce a proper subset of that disk. To quantify the difference we allow arbitrary isometries with fixed path compression, generalizing the controlled cycle of Sec.~\ref{sec:pulse}.
+
+To determine the best possible coverage, fix $0<q<1$ and a memory dimension $m$. Let
+$L\ne\{0\}$ be a subspace of $\C^2\otimes\C^m$ on which every state
+has path-zero probability $q$. Define
+\begin{equation}
+ D(L)=\{\tr_M\Omega\mid\Omega\in\D(L)\}\subseteq D_q .
+ \label{eq:image}
+\end{equation}
+Here and below $\D(L)$ consists of states supported in $L$. In trace
+distance $\Dt(\rho,\sigma)=\norm{\rho-\sigma}_1/2$, the Hausdorff
+distance between nonempty compact sets $A\subseteq B$ is
+$d_{\rm H}(B,A)=\max_{\rho\in B}\min_{\sigma\in A}\Dt(\rho,\sigma)$.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1.32cm,y=1.18cm,font=\figfont,text=graphite]
+\foreach \xc/\lv/\mv in {0/2/2,2.82/4/4,5.64/3/4}{
+ \begin{scope}[shift={(\xc,0)}]
+ \node at (0,1.44) {$(\ell,m)=(\lv,\mv)$};
+ \draw[axisgray,dashed,thin] (0,0) circle (1.14);
+ \ifnum\lv=2
+   \draw[pine,line width=1.15pt] (0,-1.14)--(0,1.14);
+   \foreach \k in {90,270} \fill[pine] (\k:1.14) circle(1.35pt);
+   \draw[ember,line width=1.2pt] (0,0)--(1.14,0);
+   \node at (0,-1.46) {Diameter};
+ \else
+   \ifnum\lv=4
+     \draw[pine,fill=pine!13,thick] (45:1.14)--(135:1.14)--(225:1.14)--(315:1.14)--cycle;
+     \foreach \k in {45,135,225,315} \fill[pine] (\k:1.14) circle(1.35pt);
+     \node at (0,-1.46) {Square};
+   \else
+     \draw[pine,fill=pine!13,thick] (0,0) circle (.8061);
+     \node at (0,-1.46) {Disk};
+   \fi
+   \draw[ember,line width=1.2pt] (.8061,0)--(1.14,0);
+ \fi
+ \fill[graphite] (0,0) circle(.95pt);
+ \fill[ember] (1.14,0) circle(1.3pt);
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{\label{fig:poly}Optimal images in the normalized $w$ plane.
+The dashed circle bounds the target disk. The heavy radial segment
+marks a worst-case error. With a four-dimensional memory, a
+four-dimensional support and a three-dimensional support can have
+the same error despite producing different sets of states.}
+\end{figure}
+\begin{theorem}[One joint subspace]\label{th:polygon}
+Over all such subspaces of $\C^2\otimes\C^m$,
+\begin{equation}
+ \min_L d_{\rm H}\bigl(D_q,D(L)\bigr)
+    =\kappa[1-\cos(\pi/m)] .
+ \label{eq:polygon}
+\end{equation}
+Every point of $D(L)$ admits a pure joint realization in the same $L$.
+\end{theorem}
+\begin{proof}
+Let $V$ be an isometry onto $L$. Since the probabilities of both paths
+are constant on every input, polarization gives
+\begin{equation}
+ V=\sqrt q\,\ket{0}\otimes A+\sqrt{1-q}\,\ket{1}\otimes B,
+ \qquad A^\dagger A=B^\dagger B=\id .
+ \label{eq:isom}
+\end{equation}
+In particular $\dim L\le m$. Extending two orthonormal frames to bases
+gives a unitary $U$ on $\C^m$ with $B=UA$. For input $\tau$, the
+normalized complex coordinate of the reduced state is
+\begin{equation}
+ w=\frac{\rho_{10}}{\kappa}=\tr(UA\tau A^\dagger).
+ \label{eq:w}
+\end{equation}
+In this coordinate $D_q$ is the closed unit disk, and trace distance
+is $\kappa|w-w'|$. In an eigenbasis of $U$, Eq.~\eqref{eq:w} lies in
+the convex hull of at most $m$ points of the unit circle.
+
+There is an empty arc of angular length at least $2\pi/m$ between
+successive eigenvalues. In the direction of its midpoint, the projection
+of every attainable $w$ is at most $\cos(\pi/m)$. The unit vector in
+that direction therefore witnesses the stated lower bound. Take
+$A=\id_m$ and choose all $m$th roots of unity as the eigenvalues of
+$U$. Diagonal inputs then fill their convex hull. For $m\ge2$ it
+contains the centered disk of radius $\cos(\pi/m)$, so radial projection
+proves the matching upper bound. For $m=2$ the hull is a diameter. For
+$m=1$ a single point has worst-case distance $2$ in the $w$ plane.
+
+For the last assertion, fix $w$ and choose an input $\tau$ of minimal
+rank realizing it. If its rank $r$ is at least two, there are $r^2>3$
+real Hermitian directions on its support. The trace and the two real
+components in Eq.~\eqref{eq:w} impose at most three homogeneous linear
+conditions on a perturbation. A nonzero solution is traceless and
+indefinite. Moving along it up to the first zero eigenvalue on that
+support preserves $w$ and lowers the rank, a contradiction. Hence a
+pure input suffices.
+\end{proof}
+
+The last step is the two-observable convexity property of the numerical range. Figure~\ref{fig:poly} illustrates the obstruction.
+At $q=3/4$, the error is $0.01086$ for $m=14$ and $0.00946$ for
+$m=15$. Thus $15$ is the smallest dimension with uniform error below
+$0.01$. This cost concerns the whole set of completions with a
+\emph{single} support. Preparing one particular state is a different
+task.
+
+% ----------------------------------------------------------------------
+
+\subsection{Separating support dimension from memory dimension}
+
+The dimension of the allowed joint subspace can be smaller than
+the memory dimension. The relevant planar bound is related to the
+inradius theorem of Gau and Wu~\cite{gau,wu}. We give a direct
+argument using the two isometries, so the proof requires no external
+inradius estimate.
+
+\begin{corollary}[Prescribed dimension]\label{cor:rank}
+Let $1\le\ell\le m$ and set
+\begin{equation}
+ c_{\ell m}=\cos\!\left(\frac{\pi}{\min\{m,\ell+1\}}\right).
+ \label{eq:clm}
+\end{equation}
+With the assumptions of Theorem~\ref{th:polygon},
+\begin{equation}
+ \min_{\dim L=\ell}d_{\rm H}\bigl(D_q,D(L)\bigr)
+             =\kappa(1-c_{\ell m}) .
+ \label{eq:both}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Take $A,B$ from Eq.~\eqref{eq:isom} and let $P_0$ project onto
+$\operatorname{ran}(B-A)$. Then $(\id-P_0)A=(\id-P_0)B$.
+Since $A^\dagger A=B^\dagger B=\id$, subtraction of the common
+Gram matrix of these components gives
+\begin{equation}
+ A^\dagger P_0 A=B^\dagger P_0 B .
+ \label{eq:gram}
+\end{equation}
+Hence $P_0Ax\mapsto P_0Bx$ is a well-defined isometry on its
+domain. Extend it to a unitary on $\operatorname{ran}P_0$ and use
+the identity on the orthogonal complement. This yields $UA=B$
+with at most $\min(m,\ell+1)$ distinct eigenvalues, since
+$\dim\operatorname{ran}P_0\le\ell$. The empty-arc argument in
+Theorem~\ref{th:polygon} now gives the lower bound. For $\ell=m$
+the regular polygon attains it.
+
+For $\ell<m$, Theorem~\ref{th:polygon} identifies the normalized
+image with the numerical range of $A^\dagger B$. To attain the
+bound, send each basis vector $e_j$ to $e_j$ under $A$ and to
+$e_{j+1}$ under $B$, $1\le j\le\ell$. This uses only $\ell+1$ memory
+directions. Then $A^\dagger B$ is the truncated shift. Diagonal phase
+conjugations rotate its numerical range through every angle. Its real
+part has off-diagonals $1/2$ and eigenvectors with components
+$\sin(jk\pi/(\ell+1))$, $1\le k\le\ell$. The largest eigenvalue is
+$\cos[\pi/(\ell+1)]$, so the image is the entire centered disk of this
+radius. This saturates the bound.
+\end{proof}
+
+For $m\ge2$, a support of dimension $m-1$ already reaches the best
+error available at memory dimension $m$. The two extremizers in
+Fig.~\ref{fig:poly} also show why a lower bound on the worst error
+does not specify the shape of the image.
+
+For the present argument the key point is the distinction between the constraints a report supplies and the images a physical mechanism realizes. Even knowing exactly which effects have fixed predictions need not identify the mechanism or its other possible predictions.
+
+\clearpage
+\begingroup\small\raggedright
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\endgroup
+\end{document}
